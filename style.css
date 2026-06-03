@@ -1,0 +1,149 @@
+/* --- RESET & GLOBAL STYLES --- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #111;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+}
+
+/* --- MOBILE FIRST CONTAINER --- */
+.mobile-screen {
+    width: 100%; height: 100vh;
+    background-color: #fbfaf5;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+}
+
+@media (min-width: 480px) {
+    .mobile-screen {
+        width: 412px; height: 846px;
+        border-radius: 24px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        border: 6px solid #2d2d2d;
+    }
+}
+
+.app-content {
+    flex: 1;
+    overflow-y: scroll;
+    padding-bottom: 90px;
+}
+
+.app-content::-webkit-scrollbar {
+    width: 0px;
+}
+
+/* --- FITUR BACKROUND SECTION GAMBAR SENDIRI (FIXED/FIT) --- */
+.scroll-section {
+    padding: 40px 20px;
+    border-bottom: 1px dashed #e8e4d9;
+}
+
+.bg-section {
+    background-size: cover; /* Gunakan '100% 100%' jika ingin foto dipaksa fit tanpa terpotong */
+    background-position: center center;
+    background-repeat: no-repeat;
+    width: 100%;
+}
+
+/* Daftarkan file background jepretanmu sendiri di sini */
+#home { background-image: linear-gradient(rgba(251, 250, 245, 0.6), rgba(251, 250, 245, 0.85)), url('picture/Gemini_Generated_Image_5xktjs5xktjs5xkt.png'); }
+#mempelai { background-image: linear-gradient(rgba(251, 250, 245, 0.85), rgba(251, 250, 245, 0.85)), url('bg-mempelai.jpg'); }
+#acara { background-image: linear-gradient(rgba(251, 250, 245, 0.9), rgba(251, 250, 245, 0.9)), url('bg-acara.jpg'); }
+#hadiah { background-image: linear-gradient(rgba(251, 250, 245, 0.85), rgba(251, 250, 245, 0.85)), url('bg-hadiah.jpg'); }
+#rsvp { background-image: linear-gradient(rgba(251, 250, 245, 0.9), rgba(251, 250, 245, 0.9)), url('bg-rsvp.jpg'); }
+
+/* --- COVER OVERLAY (PINTU DEPAN) --- */
+.cover-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(rgba(44, 62, 46, 0.9), rgba(44, 62, 46, 0.95)), url('bg-pernikahan.jpg');
+    background-size: cover; background-position: center;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1500;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    padding: 20px; text-align: center;
+}
+
+.cover-overlay .sub-title { color: #e8e4d9; }
+.cover-overlay .couple-name { color: #ffffff; font-size: 2.5rem; margin: 20px 0; }
+
+.btn-open {
+    background: #8c7853; color: #ffffff; border: 2px solid #ffffff;
+    padding: 12px 30px; border-radius: 25px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.cover-overlay.fade-out { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+
+/* --- FLOATING CONTROL MUSIK (FIXED & OVERRIDE) --- */
+.music-btn {
+    position: fixed; bottom: 80px;
+    right: calc(50% - 180px);
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #8c7853; border: 2px solid #ffffff; color: #ffffff;
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 480px) { .music-btn { right: 20px; } }
+.music-btn.playing { animation: spin 3s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.music-btn.paused { opacity: 0.7; background: rgba(44, 62, 46, 0.9); }
+
+/* --- HOME HERO INTERNALS --- */
+.hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 80vh; }
+.sub-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; color: #8c7853; margin-bottom: 10px; }
+.couple-name { font-size: 2.3rem; font-family: 'Georgia', serif; color: #2c3e2e; margin-bottom: 15px; }
+.wedding-date { font-size: 1rem; letter-spacing: 2px; color: #666; margin-bottom: 30px; }
+.scroll-indicator { margin-top: 30px; font-size: 0.8rem; color: #a09e96; animation: bounce 1.5s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* Countdown */
+.countdown-container { display: flex; gap: 12px; }
+.countdown-box { background: #fff; border: 1px solid #e8e4d9; padding: 10px; border-radius: 12px; width: 60px; text-align: center; }
+.countdown-box span { font-size: 1.2rem; font-weight: bold; color: #8c7853; }
+.countdown-box p { font-size: 0.65rem; color: #888; }
+
+/* --- KATA MUTIARA --- */
+.wedding-quote { background: rgba(255, 255, 255, 0.8); padding: 20px; border-radius: 16px; text-align: center; margin-bottom: 30px; border: 1px solid #e8e4d9; }
+.quote-text { font-family: 'Georgia', serif; font-size: 0.85rem; color: #444; line-height: 1.6; font-style: italic; }
+.quote-source { font-size: 0.8rem; color: #8c7853; margin-top: 10px; font-weight: 600; }
+
+/* --- MEMPELAI CARDS --- */
+.img-couple { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; margin-bottom: 15px; border: 3px solid #8c7853; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.parents { font-size: 0.85rem; color: #777; margin-top: 5px; }
+.and-symbol { font-family: 'Georgia', serif; font-size: 1.8rem; text-align: center; color: #8c7853; margin: 10px 0; }
+
+/* --- GENERAL CARDS & FORMS --- */
+.section-title { font-family: 'Georgia', serif; text-align: center; color: #2c3e2e; margin-bottom: 20px; font-size: 1.4rem; }
+.card-wedding { background: #ffffff; border-radius: 16px; padding: 20px; margin-bottom: 15px; text-align: center; box-shadow: 0 4px 12px rgba(140,120,83,0.05); border: 1px solid #f0ede6; }
+.icon-big { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+.card-wedding h3 { color: #2c3e2e; font-size: 1.1rem; }
+.card-wedding .time { color: #8c7853; font-weight: 600; font-size: 0.85rem; margin-bottom: 10px; }
+.card-wedding .location { font-size: 0.85rem; color: #666; line-height: 1.5; margin-bottom: 12px; }
+.btn-action, .btn-submit { display: block; background: #2c3e2e; color: #fff; text-decoration: none; padding: 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; border: none; width: 100%; cursor: pointer; text-align: center; }
+.gift-intro { text-align: center; font-size: 0.85rem; color: #666; margin-bottom: 15px; }
+.gift-card { text-align: left; }
+
+.form-group { text-align: left; margin-bottom: 12px; }
+.form-group label { display: block; font-size: 0.8rem; color: #555; margin-bottom: 4px; font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #e8e4d9; border-radius: 8px; background-color: #fcfbf7; font-size: 0.85rem; }
+
+/* --- BOTTOM SHORTCUT NAV --- */
+.bottom-nav { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background-color: #fff; border-top: 1px solid #e8e4d9; display: flex; justify-content: space-around; align-items: center; z-index: 10; }
+.nav-item { text-decoration: none; display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: center; color: #a09e96; }
+.nav-item .icon { font-size: 1.1rem; margin-bottom: 1px; }
+.nav-item .label { font-size: 0.65rem; }
+.nav-item:hover, .nav-item:focus { color: #8c7853; font-weight: bold; }

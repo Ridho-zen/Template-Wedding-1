@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Undangan Pernikahan - Romeo & Juliet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="wedding-music" loop>
+        <source src="picture/Hal - L (Lyrics Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" class="music-btn paused">
+        <span id="music-icon">🎵</span>
+    </button>
+
+    <div class="mobile-screen">
+        
+        <div id="wedding-cover" class="cover-overlay">
+            <div class="cover-content">
+                <p class="sub-title">Dear Sahabat & Kerabat,</p>
+                <p class="sub-title">Kamu Diundang Ke Pernikahan</p>
+                <h1 class="couple-name">Romeo & Juliet</h1>
+                <button id="btn-open-wedding" class="btn-open">💌 Buka Undangan</button>
+            </div>
+        </div>
+
+        <main class="app-content">
+            
+            <section id="home" class="scroll-section hero-bg bg-section">
+                <div class="hero-section">
+                    <p class="sub-title">The Wedding Of</p>
+                    <h1 class="couple-name">Romeo & Juliet</h1>
+                    <p class="wedding-date">08 . 08 . 2026</p>
+                    
+                    <div class="countdown-container">
+                        <div class="countdown-box"><span id="days">00</span><p>Hari</p></div>
+                        <div class="countdown-box"><span id="hours">00</span><p>Jam</p></div>
+                        <div class="countdown-box"><span id="mins">00</span><p>Menit</p></div>
+                    </div>
+                    <div class="scroll-indicator">Scroll ke bawah ⬇️</div>
+                </div>
+            </section>
+
+            <section id="mempelai" class="scroll-section bg-section">
+                <div class="wedding-quote">
+                    <p class="quote-text">
+                        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                    </p>
+                    <p class="quote-source">— Ar-Rum: 21</p>
+                </div>
+
+                <h2 class="section-title">Mempelai</h2>
+                <div class="card-wedding">
+                    <img src="picture/download (2).jpg" alt="Romeo" class="img-couple">
+                    <h3>Romeo Montague</h3>
+                    <p class="parents">Putra dari Bapak A & Ibu B</p>
+                </div>
+                <div class="and-symbol">&</div>
+                <div class="card-wedding">
+                    <img src="picture/download (28).jpg" alt="Juliet" class="img-couple">
+                    <h3>Juliet Capulet</h3>
+                    <p class="parents">Putri dari Bapak C & Ibu D</p>
+                </div>
+            </section>
+
+            <section id="acara" class="scroll-section bg-section">
+                <h2 class="section-title">Acara Pernikahan</h2>
+                <div class="card-wedding">
+                    <span class="icon-big">💍</span>
+                    <h3>Akad Nikah</h3>
+                    <p class="time">Pukul 08.00 - 10.00 WIB</p>
+                    <p class="location"><b>Masjid Agung Kota</b><br>Jl. Pahlawan No. 12</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn-action">📍 Google Maps</a>
+                </div>
+
+                <div class="card-wedding">
+                    <span class="icon-big">🎉</span>
+                    <h3>Resepsi</h3>
+                    <p class="time">Pukul 11.00 - 16.00 WIB</p>
+                    <p class="location"><b>Gedung Serbaguna Indah</b><br>Jl. Pahlawan No. 15</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn-action">📍 Google Maps</a>
+                </div>
+            </section>
+
+            <section id="hadiah" class="scroll-section bg-section">
+                <h2 class="section-title">Wedding Gift</h2>
+                <p class="gift-intro">Bagi yang ingin memberikan tanda kasih, dapat melalui dompet digital berikut:</p>
+                <div class="card-wedding gift-card">
+                    <h3>💳 Bank BCA</h3>
+                    <p>Nomor Rekening: <b>1234567890</b></p>
+                    <p>a.n. Romeo Montague</p>
+                </div>
+                <div class="card-wedding gift-card">
+                    <h3>📱 E-Wallet Dana</h3>
+                    <p>Nomor HP: <b>08123456789</b></p>
+                    <p>a.n. Juliet Capulet</p>
+                </div>
+            </section>
+
+            <section id="rsvp" class="scroll-section bg-section">
+                <h2 class="section-title">Konfirmasi Kehadiran</h2>
+                <div class="card-wedding">
+                    <form id="rsvp-form" action="https://script.google.com/macros/s/xxxx/exec" method="POST">
+                        <div class="form-group">
+                            <label>Nama Anda</label>
+                            <input type="text" name="Nama" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah Tamu</label>
+                            <select name="Jumlah">
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Apakah Anda akan hadir?</label>
+                            <select name="Kehadiran">
+                                <option value="Hadir">Ya, Saya Hadir</option>
+                                <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ucapan & Doa</label>
+                            <textarea name="Ucapan" rows="3" placeholder="Tulis ucapan selamat..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" id="submit-btn">Kirim Konfirmasi</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="#home" class="nav-item">
+                <span class="icon">❤️</span><span class="label">Home</span>
+            </a>
+            <a href="#mempelai" class="nav-item">
+                <span class="icon">👥</span><span class="label">Mempelai</span>
+            </a>
+            <a href="#acara" class="nav-item">
+                <span class="icon">📅</span><span class="label">Acara</span>
+            </a>
+            <a href="#hadiah" class="nav-item">
+                <span class="icon">🎁</span><span class="label">Hadiah</span>
+            </a>
+            <a href="#rsvp" class="nav-item">
+                <span class="icon">💌</span><span class="label">RSVP</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
