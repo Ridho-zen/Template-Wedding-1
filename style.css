@@ -88,7 +88,7 @@ body {
 
 /* --- FLOATING CONTROL MUSIK (FIXED & OVERRIDE) --- */
 .music-btn {
-    position: fixed; bottom: 80px;
+    position: fixed; bottom: 125px;
     right: calc(50% - 180px);
     width: 48px; height: 48px; border-radius: 50%;
     background: #8c7853; border: 2px solid #ffffff; color: #ffffff;
